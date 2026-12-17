@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POINT KING - Play, Compete, Earn</title>
+  <meta name="description" content="POINT KING - Play games, compete with players and earn rewards.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#" class="logo">POINT <span>KING</span></a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#games">Games</a>
+      <a href="#wallet">Wallet</a>
+      <a href="#leaderboard">Leaderboard</a>
+    </nav>
+
+    <button class="login-btn" onclick="openAuth('login')">
+      Login / Register
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="tag">WELCOME TO POINT KING</span>
+        <h1>PLAY. COMPETE.<br><span>EARN.</span></h1>
+        <p>
+          Challenge your friends, join exciting games
+          and experience the world of POINT KING.
+        </p>
+        <button class="primary-btn" onclick="openAuth('register')">
+          Get Started →
+        </button>
+      </div>
+
+      <div class="hero-art">
+        <div class="crown">♛</div>
+        <div class="hero-circle">PK</div>
+        <div class="floating-card">🏆 WIN BIG</div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><h2>4</h2><p>Games</p></div>
+      <div><h2>1v1</h2><p>Competition</p></div>
+      <div><h2>24/7</h2><p>Gaming</p></div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="section-heading">
+        <span>PLAY YOUR FAVOURITE</span>
+        <h2>Choose Your Game</h2>
+        <p>Pick a game and get ready to compete.</p>
+      </div>
+
+      <div class="game-grid">
+        <article class="game-card">
+          <div class="game-icon">🎯</div>
+          <h3>Carrom Freestyle</h3>
+          <p>Challenge another player in a carrom match.</p>
+          <button onclick="selectGame('Carrom Freestyle')">Play Now →</button>
+        </article>
+
+        <article class="game-card">
+          <div class="game-icon">🏒</div>
+          <h3>Air Hockey</h3>
+          <p>Test your speed and compete against players.</p>
+          <button onclick="selectGame('Air Hockey')">Play Now →</button>
+        </article>
+
+        <article class="game-card">
+          <div class="game-icon">🏃</div>
+          <h3>Subway Surfers</h3>
+          <p>Run, dodge obstacles and beat the competition.</p>
+          <button onclick="selectGame('Subway Surfers')">Play Now →</button>
+        </article>
+
+        <article class="game-card">
+          <div class="game-icon">✊</div>
+          <h3>Rock Paper Scissors</h3>
+          <p>Make your move and challenge your opponent.</p>
+          <button onclick="selectGame('Rock Paper Scissors')">Play Now →</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="wallet-section" id="wallet">
+      <div>
+        <span class="tag">YOUR ACCOUNT</span>
+        <h2>Your Gaming Wallet</h2>
+        <p>Manage deposits, winnings and withdrawal requests.</p>
+      </div>
+      <button class="primary-btn" onclick="openAuth('login')">
+        Login to Wallet →
+      </button>
+    </section>
+
+    <section class="section leaderboard" id="leaderboard">
+      <div class="section-heading">
+        <span>TOP PLAYERS</span>
+        <h2>Leaderboard</h2>
+        <p>Compete and climb the rankings.</p>
+      </div>
+      <div class="empty-state">
+        🏆
+        <h3>Leaderboard Coming Soon</h3>
+        <p>Player rankings will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#" class="logo">POINT <span>KING</span></a>
+    <p>PLAY • COMPETE • EARN</p>
+    <small>© 2026 POINT KING. All rights reserved.</small>
+  </footer>
+
+  <!-- Login / Register Popup -->
+  <div class="modal" id="authModal">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeAuth()">×</button>
+
+      <h2 id="authTitle">Welcome Back!</h2>
+      <p id="authDescription">Login to your POINT KING account.</p>
+
+      <form onsubmit="handleAuth(event)">
+        <input id="playerName" type="text"
+          placeholder="Your Name" style="display:none;">
+
+        <input id="playerMobile" type="tel"
+          placeholder="Nepal Mobile Number (+977)" required>
+
+        <button type="submit" class="primary-btn" id="authSubmit">
+          Login
+        </button>
+      </form>
+
+      <p class="switch-auth" id="authSwitch">
+        New player?
+        <a href="#" onclick="openAuth('register'); return false;">
+          Register here
+        </a>
+      </p>
+
+      <small class="notice">
+        Demo interface only. Secure account authentication
+        will be connected through the backend.
+      </small>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
